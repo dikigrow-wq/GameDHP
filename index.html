@@ -9635,6 +9635,7 @@ function gen(n,d){
   const eve=surau>=0?ctr([SURAU_SP[surau][0]*T,SURAU_SP[surau][1]*T]):door;
   stay(1.2,'look','down',null,{fi:1});
   if(hum&&STU[n.id]!=null&&((((d|0)-1)%7)+7)%7<5){const gp=ctr([(26.2+STU[n.id]*1.1)*T,3.95*T]);walk(gp);stay(1.5,'look','up');legs.push({t0:t,t1:Math.max(t,CLASSEND),m:'g'});t=Math.max(t,CLASSEND);stay(1,'look','down',null,{fi:1})}
+  {const tr=window.__TRIPS&&window.__TRIPS[n.id];if(hum&&tr&&tr.on(d)){const ep=ctr([(tr.edge==='L'?1.5:53.3)*T,5.5*T]);walk(ep);const T1=(tr.h1-6)*23.333;legs.push({t0:t,t1:Math.max(t,T1),m:'g'});t=Math.max(t,T1);stay(1,'look','down',null,{fi:1})}}
   const spotAt=()=>{for(let k=0;k<6;k++){const s=npcSpot(n,(R()*100000)|0,hs);if(s&&s[2]&&window.__npcNavFree(s[0],s[1])||s&&s[2]&&!NAV)return s}return null};
   if(hum&&!att&&R()<.6){const vs=crossSpot(n,R);if(vs){const vc=ctr(vs),pp=path(cur,vc),dur=18+R()*14,back=surau>=0?eve:door;if(pp&&pp.length>1&&t+est(cur,vc)+dur+est(vc,back)<dl-6){walk(vc);stay(dur,'look','down')}}}
   for(let g=0;g<40;g++){const s=spotAt();if(!s)break;const dur=12+R()*14,to=[s[0],s[1]];
@@ -9913,7 +9914,7 @@ const fineMul=()=>{ld();let m=polic().fm;if(G.rep<25)m*=1.25;if(G.pj.pos)m*=.8;r
 const PJ=[{id:'pos',n:'Pos Kamling Baru',e:'🏮',t:150,d:'Denda aparat −20%, wanted turun lebih cepat.'},{id:'lamp',n:'Lampu Jalan Desa',e:'💡',t:120,d:'Warga makin tenang: +4 reputasi saat selesai.'},{id:'lumbung',n:'Lumbung Desa',e:'🌾',t:200,d:'Dividen 30 🪙 setiap awal musim.'}];
 /* ---------- posisi bangunan & titik interaksi (koordinat tile) ---------- */
 const POS={x:21.25,y:18.6},KOR={x:41.15,y:18.6},BRD={x:29.95,y:9.95}; /* hud3_29: Polsek (barat daya, dekat pasar) & Koramil (tenggara) berdiri sendiri */
-SRp.push([POS.x-1.5,17.98,POS.x+1.5,19.25],[KOR.x-1.5,17.98,KOR.x+1.5,19.25]);
+SRp.push([POS.x-.85,POS.y-.5,POS.x+.85,POS.y+.45],[KOR.x-.85,KOR.y-.5,KOR.x+.85,KOR.y+.45]);
 const FRONT={pos:[POS.x,POS.y+1.0],kor:[KOR.x,KOR.y+1.0],brd:[BRD.x,BRD.y+.15]};
 const dTo=k=>Math.hypot(me.x/T-FRONT[k][0],(me.y/T-FRONT[k][1])*1.15);
 const atSpot=()=>{if(!started||scene||trans||modal||zone!==0)return null;let best=null,bd=1.35;for(const k in FRONT){const d=dTo(k);if(d<bd){bd=d;best=k}}return best};
@@ -10094,8 +10095,8 @@ const _ob=window.openBond;window.openBond=function(id){const r=_ob.apply(this,ar
 /* ---------- gambar ---------- */
 const _ed=window.__envDraw;window.__envDraw=function(E,time){if(typeof _ed==='function')_ed.apply(this,arguments);
   try{if(!started||scene||zone!==0)return;stepPol(time);
-    E.push({y:19.2*T,d:()=>window.__markasDraw('pol',POS.x,time)});
-    E.push({y:19.2*T,d:()=>{window.__markasDraw('kor',KOR.x,time);tentara(time)}});
+    E.push({y:(POS.y+.45)*T,d:()=>house(POS.x,POS.y,'#2a4a8a','#d8d4c0','POS POLISI',1,time)});
+    E.push({y:(KOR.y+.45)*T,d:()=>{house(KOR.x,KOR.y,'#4a5a30','#c8c4a0','POS KORAMIL',1,time);tentara(time)}});
     E.push({y:BRD.y*T,d:()=>board(time)});
     E.push({y:POLI.y,d:()=>drawPol(time)})}catch(e){if(!window.__d5e){window.__d5e=1;console.warn('[desa5 draw]',e)}}};
 /* ---------- dialog politik tambahan untuk warga ---------- */
@@ -11055,8 +11056,7 @@ function build(){if(built)return;built=1;const k=pts();
   /* anak-anak */
   [['bagas','Bagas','#d04a3a',0,[44.1,5.3]],['nina','Nina','#e07aa0',1,[32.0,7.7]],['cakra','Cakra','#4a7ad0',0,[16.4,6.4]],['laras','Laras','#7ab04a',1,[39.9,12.4]],['rafi','Rafi','#e0a030',0,[14.6,13.4]],['putri','Putri','#a06ad0',1,[46.3,12.4]]].forEach((a,i)=>mk('kid_'+a[0],a[1],'anak',{col:a[2],idx:i,home:P(a[4][0],a[4][1]),house:P(a[4][0],a[4][1]),kid:1,o:{fem:!!a[3],hair:'#222'},sp:84}));
   /* tukang bakso */
-  mk('bakso','Mang Ujang','bakso',{col:'#e8e8e8',idx:0,home:k.eastH,o:{hat:'#c02828',hair:'#111'},sp:38,cart:1});
-  {const sg=P(25.3,4.05);mk('satpam_sd','Pak Anton (Satpam)','satpam',{col:'#2a4a8a',idx:0,home:sg,gx:sg[0],gy:sg[1],gf:'down',o:{hat:'#1a2a5a',hair:'#111'},sp:50})}}
+  mk('bakso','Mang Ujang','bakso',{col:'#e8e8e8',idx:0,home:k.eastH,o:{hat:'#c02828',hair:'#111'},sp:38,cart:1});}
 /* bola */
 const BALL={x:0,y:0,vx:0,vy:0,z:0,vz:0,on:0};
 /* ---------- jadwal: station = {k,x,y,f,act} atau null ---------- */
@@ -11292,7 +11292,7 @@ try{
   clear(39.3,18.0,43.1,22.1);
   yard(KOR.x,39.3,17.95,43.0,20.95,'#4a5a30','MARKAS KORAMIL',()=>{
    [[39.75,20.35],[42.6,20.35]].forEach(p=>{b.fillStyle='#8a7a52';for(let k=0;k<4;k++)b.fillRect(p[0]*T-14+k*7,p[1]*T,8,5);for(let k=0;k<3;k++)b.fillRect(p[0]*T-10+k*7,p[1]*T-5,8,5)})})}
- const _bb=buildBG;buildBG=function(){_bb.apply(this,arguments);try{markas()}catch(e){console.warn('[markas]',e)}};
+ const _bb=buildBG;buildBG=function(){_bb.apply(this,arguments);/* hud3_29: halaman markas dipindah ke zona terpisah */};
 }catch(e){console.warn('[markas]',e)}
 })();
 </script>
@@ -11895,7 +11895,7 @@ try{
  const SY=(who,text,show)=>({t:'say',who,text,show}),CH=(who,text,opts,show)=>({t:'ch',who,text,opts,show}),MGB=(k,p)=>Object.assign({t:'mg',k},p);
  const EPS={
  petani:[
-  {title:'Hari Panen di Kebun',sub:'Fajar di kebun Pak Joko. Pasar menunggu kiriman sebelum siang.',loc:[10.5,10.9,9],tint:'dawn',cast:['pakJoko',null],beats:[
+  {title:'Hari Panen di Kebun',sub:'Fajar di kebun Pak Joko. Pasar menunggu kiriman sebelum siang.',loc:[7.5,11.5,10],tint:'dawn',cast:['pakJoko',null],beats:[
    SY('nar','Fajar baru merekah. Embun masih menempel di ujung daun saat kamu melangkah ke kebun, caping terpasang rapi di kepala.'),
    SY('pakJoko','Nah, itu dia petani andalan desa! Hari ini kita panen wortel dan jagung. Pasar minta kiriman sebelum siang.'),
    CH('pakJoko','Mau mulai dari mana, Nak?',[["Cek tanah dan air dulu, baru panen.",2,"Pak Joko mengangguk puas. “Bagus. Tanah yang dirawat, hasilnya lebih manis.”"],["Langsung panen saja, waktu mepet!",1,"“Cepat sih. Semoga tak ada yang terlewat, ya.”"],["Istirahat dulu, masih pagi...",0,"“Haduh, tanaman tidak panen sendiri, Nak.”"]]),
@@ -11905,7 +11905,7 @@ try{
    SY('nar','Dari jalan setapak, Mbak Rina datang membawa keranjang kosong.',['pakJoko','rina']),
    CH('rina','Wortelnya boleh saya beli sekarang? Buat anak-anak di rumah, ya, murah-murah saja.',[["Harga pasar, tapi tambah satu ikat gratis.",2,"Mbak Rina tersenyum lebar. “Terima kasih! Pasti saya balik lagi.”"],["Boleh, diskon sedikit saja.",1,"“Wah lumayan, makasih ya!”"],["Harga pas, tidak bisa kurang.",0,"“Yah... ya sudahlah, saya ambil sedikit saja.”"]]),
    SY('pakJoko','Kerjamu rapi hari ini. Desa ini beruntung punya kamu.',['pakJoko',null])]},
-  {title:'Burung Pencuri Jagung',sub:'Siang terik. Kawanan burung mengincar kebun jagung.',loc:[12.5,7.5,9],tint:'day',cast:['pakJoko',null],beats:[
+  {title:'Burung Pencuri Jagung',sub:'Siang terik. Kawanan burung mengincar kebun jagung.',loc:[9,10.5,10],tint:'day',cast:['pakJoko',null],beats:[
    SY('nar','Siang hari. Dari kejauhan kamu melihat kawanan burung hinggap di barisan jagung yang hampir matang.'),
    SY('pakJoko','Waduh! Burung-burung itu lagi! Usir cepat sebelum jagungnya habis!'),
    MGB('tap',{label:'Usir Burung!',hint:'Ketuk cepat untuk mengibas orang-orangan sawah!',icon:'🪶',secs:6,step:.09}),
@@ -11913,8 +11913,8 @@ try{
    MGB('timing',{label:'Panen Jagung',hint:'Petik jagung saat penanda berada di zona hijau.',icon:'🌽',btn:'PETIK!',rounds:4,speed:1.3}),
    SY('pakJoko','Jagung selamat semua. Kamu cepat tanggap, Nak. Ini bagianmu hari ini.')]}],
  nelayan:[
-  {title:'Telaga di Waktu Subuh',sub:'Kabut tipis di telaga. Ikan besar muncul sebelum matahari tinggi.',loc:[3.3,10.4,8],tint:'dawn',cast:['dodi',null],beats:[
-   SY('nar','Kabut tipis menyelimuti telaga. Kamu duduk di tepi, mendengar air yang tenang dan suara burung subuh.'),
+  {title:'Laguna di Waktu Subuh',sub:'Kabut tipis di laguna Pantai. Ikan besar muncul sebelum matahari tinggi.',loc:[17,17.5,10],tint:'dawn',cast:['dodi',null],beats:[
+   SY('nar','Kabut tipis menyelimuti laguna. Kamu duduk di tepi dermaga, mendengar ombak pelan dan suara burung subuh.'),
    SY('dodi','Sst... jangan berisik. Ikan besar suka muncul sebelum matahari tinggi.'),
    CH('dodi','Umpan apa yang kamu pakai?',[["Cacing segar dari tanah lembap.",2,"“Pilihan orang berpengalaman!”"],["Roti sisa sarapan.",1,"“Hmm, ikan kecil mungkin suka.”"],["Tanpa umpan, siapa tahu hoki.",0,"“Ikan itu pintar, Nak, bukan bodoh.”"]]),
    MGB('timing',{label:'Lempar Kail',hint:'Lempar saat penanda di zona hijau supaya kail jatuh tepat di titik ikan.',icon:'🎣',btn:'LEMPAR!',rounds:3,speed:1.0}),
@@ -11922,8 +11922,8 @@ try{
    MGB('reel',{label:'Tarik Ikan Besar!',hint:'Tahan tombol untuk menaikkan kail, lepas untuk menurunkan. Jaga ikan 🐟 tetap di zona hijau!',secs:16,diff:1}),
    SY('dodi','Wah, besar sekali! Jarang ada yang sanggup menariknya.'),
    CH('dodi','Mau diapakan ikannya?',[["Bawa ke warung Bu Tinah, biar dimasak enak.",2,"“Pilihan bagus, warung pasti senang!”"],["Jual ke pasar, lumayan uangnya.",1,"“Boleh. Rezeki harus dijemput.”"],["Lepas kembali, biar tumbuh lebih besar.",1,"“Hati yang lapang. Telaga ini jadi makin kaya karenamu.”"]])]},
-  {title:'Ikan Besar di Danau',sub:'Siang di danau desa. Jaring harus ditarik sebelum angin berubah.',loc:[27.5,17.2,10],tint:'day',cast:['dodi',null],beats:[
-   SY('nar','Matahari siang memantul di permukaan danau. Perahu kecil bergoyang pelan di tepi dermaga.'),
+  {title:'Ikan Besar di Laguna',sub:'Siang di laguna Pantai. Jaring harus ditarik sebelum angin berubah.',loc:[20,16.5,10],tint:'day',cast:['dodi',null],beats:[
+   SY('nar','Matahari siang memantul di permukaan laguna. Perahu kecil bergoyang pelan di tepi dermaga.'),
    SY('dodi','Hari ini ikannya banyak berkumpul dekat dermaga. Siapkan jaring dan kail!'),
    MGB('timing',{label:'Tebar Jaring',hint:'Tebar saat penanda di zona hijau agar jaring mengembang sempurna.',icon:'🕸️',btn:'TEBAR!',rounds:4,speed:1.15}),
    MGB('tap',{label:'Tarik Jaring',hint:'Ketuk cepat untuk menarik jaring penuh ikan!',icon:'🐠',secs:7,step:.075}),
@@ -11947,7 +11947,7 @@ try{
    MGB('timing',{label:'Aduk Santan',hint:'Aduk saat penanda di zona hijau supaya santan tidak pecah.',icon:'🥥',btn:'ADUK!',rounds:5,speed:1.3}),
    SY('ibuTinah','Wangi sekali! Pesanan hajatan beres. Terima kasih sudah bekerja keras hari ini.')]}],
  pedagang:[
-  {title:'Lapak Pasar Pagi',sub:'Pasar mulai ramai. Dagangan harus laku sebelum siang.',loc:[17,16.6,10],tint:'day',cast:['pakHaji',null],beats:[
+  {title:'Lapak Pasar Pagi',sub:'Pasar mulai ramai. Dagangan harus laku sebelum siang.',loc:[12,4.8,10],tint:'day',cast:['pakHaji',null],beats:[
    SY('nar','Pasar pagi mulai ramai. Kamu merapikan dagangan, menata tomat dan wortel sampai terlihat menggoda.'),
    SY('pakHaji','Assalamualaikum. Tomatnya segar-segar ya? Saya mau borong buat hajatan.'),
    MGB('haggle',{item:'Tomat segar',emoji:'🍅',base:20,who:'pakHaji'}),
@@ -11956,7 +11956,7 @@ try{
    MGB('haggle',{item:'Wortel manis',emoji:'🥕',base:15,who:'buLastri'}),
    MGB('tap',{label:'Bungkus Cepat',hint:'Pembeli antre! Ketuk cepat untuk membungkus semua pesanan.',icon:'🛍️',secs:7,step:.08}),
    SY('pakHaji','Dagangan habis sebelum siang. Pedagang hebat!',['pakHaji',null])]},
-  {title:'Pembeli dari Kampung Sebelah',sub:'Pedagang keliling datang menawar dalam jumlah besar.',loc:[17,16.6,10],tint:'day',cast:['pakKarto',null],beats:[
+  {title:'Pembeli dari Kampung Sebelah',sub:'Pedagang keliling datang menawar dalam jumlah besar.',loc:[12,4.8,10],tint:'day',cast:['pakKarto',null],beats:[
    SY('nar','Menjelang siang, pedagang dari kampung sebelah datang membawa gerobak kosong dan dompet tebal.'),
    SY('pakKarto','Dik, saya mau beli banyak untuk dijual lagi. Tapi harganya jangan mencekik, ya.'),
    MGB('haggle',{item:'Jagung manis',emoji:'🌽',base:30,who:'pakKarto'}),
@@ -11999,14 +11999,14 @@ try{
    CH('pakRT','Jemuran ketemu, ternyata cuma tersangkut angin di pohon. Apa yang kamu sampaikan ke warga?',[["Minta maaf atas kehebohan dan kembalikan jemurannya.",2,"“Bagus, warga jadi tenang kembali.”"],["Bilang saja pencurinya sudah kabur.",0,"“Jangan berbohong, Nak. Nanti warga cemas.”"],["Diam saja, yang penting ketemu.",1,"“Hmm, setidaknya jemuran kembali.”"]]),
    SY('pakRT','Tugas selesai. Kamu cekatan sekali, Nak.')]}],
  serabutan:[
-  {title:'Angkut Karung di Lumbung',sub:'Lumbung Pak Haji kebanjiran karung hasil panen.',loc:[47.3,8.4,9],tint:'day',cast:['pakHaji',null],beats:[
-   SY('nar','Matahari hampir di atas kepala. Di depan lumbung, tumpukan karung gabah menunggu dipindahkan.'),
+  {title:'Angkut Karung di Dermaga',sub:'Karung hasil tangkapan menumpuk di dermaga Pantai.',loc:[14,16.5,10],tint:'day',cast:['pakHaji',null],beats:[
+   SY('nar','Matahari hampir di atas kepala. Di dermaga Pantai, tumpukan karung menunggu dipindahkan ke gudang.'),
    SY('pakHaji','Kamu yang bantu angkat karung ya? Upahnya pas, asal rapi kerjanya.'),
    MGB('tap',{label:'Angkut Karung',hint:'Ketuk cepat untuk memanggul karung ke dalam lumbung!',icon:'🌾',secs:7,step:.075}),
    CH('pakHaji','Satu karung sobek dan gabahnya tumpah. Bagaimana?',[["Kumpulkan lagi dan jahit karungnya.",2,"“Teliti sekali. Terima kasih, Nak.”"],["Pindahkan saja ke karung baru.",1,"“Boleh, asal tidak ada yang hilang.”"],["Biarkan, nanti juga ada yang bersihkan.",0,"“Waduh, itu rezeki, jangan disia-siakan.”"]]),
    MGB('timing',{label:'Susun Karung',hint:'Ketuk saat penanda di zona hijau agar tumpukan tidak miring.',icon:'📦',btn:'SUSUN!',rounds:4,speed:1.15}),
    SY('pakHaji','Beres semua. Ini upahmu hari ini. Kapan-kapan bantu lagi ya.',['pakHaji',null])]},
-  {title:'Antar Barang ke Pasar',sub:'Titipan sayur untuk pasar, harus sampai sebelum lapak buka.',loc:[17,16.6,10],tint:'dawn',cast:['ibuTinah',null],beats:[
+  {title:'Antar Titipan ke Warung Pantai',sub:'Titipan sayur untuk warung pantai, harus sampai sebelum buka.',loc:[10,5.5,9],tint:'dawn',cast:['ibuTinah',null],beats:[
    SY('nar','Pagi buta. Bu Tinah menitipkan sekeranjang sayur untuk diantar ke lapak di pasar.'),
    SY('ibuTinah','Tolong antar ini ke pasar ya, jangan sampai layu. Hati-hati jalannya.'),
    MGB('timing',{label:'Menyeimbangkan Keranjang',hint:'Ketuk saat penanda di zona hijau agar keranjang tidak miring di jalan setapak.',icon:'🧺',btn:'SEIMBANG!',rounds:4,speed:1.2}),
@@ -12288,7 +12288,7 @@ try{
    NP('pk9','Bripda Joni (Pawang K-9)',[5.5,17.8],1.6,'#7a5a3a',['Anjing pelacak kami sangat terlatih.','Jangan dekat-dekat kalau lagi latihan.','Dia suka dikasih tulang.'],{hat:'#2a2018',hair:'#111'}),
    NP('ptn','Tahanan (Pencuri Ayam)',[4.5,6.4],.1,'#a05a2a',['Pak, saya cuma lapar...','Saya janji nggak mengulang lagi.','Tolong, ayamnya sudah dikembalikan kok.'],{hair:'#222'})
   ]};
- /* ---------- registrasi zona ---------- */
+  /* ---------- registrasi zona ---------- */
  const reg=(n,e,info,def)=>{const id=ZN.length;ZN.push({n,e,L:null,R:null});try{if(typeof ZINFO!=='undefined')ZINFO[id]=info}catch(x){}ZD[id]=def;return id};
  const Z_SCH=reg('SD Harapan Desa','🏫','Kompleks sekolah. Satpam berjaga di gerbang.',SCH);
  const Z_MIL=reg('Markas Koramil','🪖','Area militer terbatas. Penjaga bersenjata di pos gerbang.',MIL);
@@ -12297,39 +12297,54 @@ try{
  try{Object.assign(window.__SHIFT.CAST,{satpam:{n:'Pak Anton (Satpam)',col:'#2a4a8a',hat:'#1a2a5a',hair:'#111'},tni:{n:'Prada Rizal (Penjaga)',col:'#4f5f33',hat:'#3a4a2a',hair:'#111'},polisi:{n:'Bripda Anwar (Penjaga)',col:'#7a5a3a',hat:'#2a2018',hair:'#111'}})}catch(e){}
  /* ---------- masuk & keluar ---------- */
  function enter(zid,why){goScene(()=>{setZone(zid);me.x=SP.x*T;me.y=SP.y*T;me.f='up';outPos={x:me.x,y:me.y};applyZ();say(ZN[zid].e+' '+ZN[zid].n+(why?' — '+why:''));sfx('door');lastP='';hud()})}
- function leaveTo(g){goScene(()=>{setZone(0);me.x=g.rx*T;me.y=g.ry*T;me.f='down';outPos={x:me.x,y:me.y};applyZ();say('Kembali ke desa');sfx('door');lastP='';hud()})}
+ function leaveTo(g){goScene(()=>{setZone(g.z);me.x=g.rx*T;me.y=g.ry*T;me.f='down';outPos={x:me.x,y:me.y};applyZ();say('Kembali ke '+ZN[g.z].n);sfx('door');lastP='';hud()})}
  const SY=(w,t)=>({t:'say',who:w,text:t}),CHB=(w,t,o)=>({t:'ch',who:w,text:t,opts:o});
  const talk=def=>(window.__SHIFT&&__SHIFT.talk)?__SHIFT.talk(def):Promise.resolve([0]);
- const D5=()=>window.__D5S||{};
+ const wkd=()=>((((S.d|0)-1)%7)+7)%7>=5;
+ /* ---------- gerbang kompleks: tersebar di peta lain, bukan di Kebun ---------- */
  const GATES=[
-  {z:0,x:27.0,y:4.1,r:1.5,to:Z_SCH,lab:['🏫','SD Harapan Desa','Masuk sekolah (ada satpam)'],rx:27,ry:4.1,
-   run:async()=>{const o=await talk({loc:[27,4.6,9],tint:'day',cast:['satpam',null],beats:[(((((S.d|0)-1)%7)+7)%7>=5)?SY('satpam','Hari ini hari libur sekolah. Tapi silakan kalau mau lihat-lihat, ya.'):SY('satpam','Selamat datang di SD Harapan Desa. Mohon isi buku tamu dulu, ya.'),CHB('satpam','Ada keperluan apa di sekolah?',[['Mengajar atau ada urusan dengan guru.',2,'“Silakan masuk. Ruang guru ada di gedung utama.”'],['Hanya berkunjung melihat-lihat.',1,'“Boleh, tapi jangan mengganggu kelas yang sedang belajar.”'],['Cuma lewat saja.',0,'“Baik, hati-hati di jalan.”']])]});if(o[0]!==2)enter(Z_SCH,'Satpam menjaga gerbang')}},
-  {z:0,x:null,y:null,r:1.35,pos:'pos',to:Z_POL,lab:['👮','Kantor Polisi','Masuk / layanan Polsek'],rx:21.25,ry:20.2,
-   run:async()=>{const o=await talk({loc:[21.25,18.8,9],tint:'day',cast:['polisi',null],beats:[SY('polisi','Selamat siang. Selamat datang di Kantor Polisi.'),CHB('polisi','Ada yang bisa kami bantu?',[['Masuk ke kompleks kantor polisi.',2,'“Silakan. Lapor dulu ke SPKT di gedung utama.”'],['Layanan Polsek (lapor, denda).',1,'“Baik, silakan ke loket di sini.”'],['Hanya lewat.',0,'“Baik, selamat beraktivitas.”']])]});if(o[0]===0)enter(Z_POL,'Petugas jaga di gerbang');else if(o[0]===1&&window.__zoneOrigInter)window.__zoneOrigInter()}},
-  {z:0,x:null,y:null,r:1.35,pos:'kor',to:Z_MIL,lab:['🪖','Markas Koramil','Masuk / temui Babinsa'],rx:41.15,ry:20.2,
-   run:async()=>{const o=await talk({loc:[41.15,18.8,9],tint:'day',cast:['tni',null],beats:[SY('tni','Berhenti! Ini area militer. Sebutkan keperluan Anda.'),CHB('tni','Tunjukkan identitas. Anda ada urusan apa?',[['Saya warga desa, ingin bertemu Danramil.',2,'“Baik. Silakan masuk, Anda akan didampingi petugas.”'],['Mau layanan Babinsa.',1,'“Silakan ke loket Babinsa di sini.”'],['Maaf, hanya lewat.',0,'“Segera menjauh dari gerbang.”']])]});if(o[0]===0)enter(Z_MIL,'Penjaga memeriksa identitasmu');else if(o[0]===1&&window.__zoneOrigInter)window.__zoneOrigInter()}}
+  {z:1,x:19,y:5.3,r:1.7,to:Z_SCH,lab:['🏫','SD Harapan Desa','Masuk sekolah (ada satpam)'],
+   run:async()=>{const o=await talk({loc:[19,4.6,10],tint:'day',cast:['satpam',null],beats:[wkd()?SY('satpam','Hari ini hari libur sekolah. Tapi silakan kalau mau lihat-lihat, ya.'):SY('satpam','Selamat datang di SD Harapan Desa. Mohon isi buku tamu dulu, ya.'),CHB('satpam','Ada keperluan apa di sekolah?',[['Mengajar atau ada urusan dengan guru.',2,'“Silakan masuk. Ruang guru ada di gedung utama.”'],['Hanya berkunjung melihat-lihat.',1,'“Boleh, tapi jangan mengganggu kelas yang sedang belajar.”'],['Cuma lewat saja.',0,'“Baik, hati-hati di jalan.”']])]});if(o[0]!==2)enter(Z_SCH,'Satpam menjaga gerbang')}},
+  {z:2,x:8,y:5.3,r:1.7,to:Z_MIL,lab:['🪖','Markas Koramil','Masuk (area militer, dijaga)'],
+   run:async()=>{const o=await talk({loc:[8,4.6,10],tint:'day',cast:['tni',null],beats:[SY('tni','Berhenti! Ini area militer. Sebutkan keperluan Anda.'),CHB('tni','Tunjukkan identitas. Anda ada urusan apa?',[['Saya warga desa, ingin bertemu Danramil.',2,'“Baik. Silakan masuk, Anda akan didampingi petugas.”'],['Mau melihat-lihat saja.',1,'“Boleh, tapi dilarang memotret fasilitas militer.”'],['Maaf, hanya lewat.',0,'“Segera menjauh dari gerbang.”']])]});if(o[0]!==2)enter(Z_MIL,'Penjaga memeriksa identitasmu')}},
+  {z:3,x:19,y:5.3,r:1.7,to:Z_POL,lab:['👮','Kantor Polisi','Masuk kantor polisi'],
+   run:async()=>{const o=await talk({loc:[19,4.6,10],tint:'day',cast:['polisi',null],beats:[SY('polisi','Selamat siang. Selamat datang di Kantor Polisi.'),CHB('polisi','Ada yang bisa kami bantu?',[['Masuk dan melapor ke SPKT.',2,'“Silakan. Lapor dulu ke SPKT di gedung utama.”'],['Hanya berkunjung.',1,'“Baik, mohon tertib selama di dalam.”'],['Hanya lewat.',0,'“Baik, selamat beraktivitas.”']])]});if(o[0]!==2)enter(Z_POL,'Petugas jaga di gerbang')}}
  ];
- const EXITS=[[Z_SCH,27,4.05],[Z_POL,21.25,20.2],[Z_MIL,41.15,20.2]];
- const exitOf=zid=>{const e=EXITS.find(a=>a[0]===zid);return{rx:e[1],ry:e[2]}};
+ const EXIT={};EXIT[Z_SCH]={z:1,rx:19,ry:5.4};EXIT[Z_MIL]={z:2,rx:8,ry:5.4};EXIT[Z_POL]={z:3,rx:19,ry:5.4};
  function gateAt(){if(!started||scene||trans||modal)return null;
-  if(zone===0){const d5=D5(),F=d5.POS&&d5.KOR?{pos:[d5.POS.x,d5.POS.y+1.0],kor:[d5.KOR.x,d5.KOR.y+1.0]}:null;
-   for(const g of GATES){let gx=g.x,gy=g.y;if(g.pos){if(!F)continue;gx=F[g.pos][0];gy=F[g.pos][1]}if(Math.hypot(me.x/T-gx,(me.y/T-gy)*1.15)<g.r)return{lab:g.lab,act:()=>{window.__zoneOrigInter=window.__zoneInterNext;g.run()}}}return null}
-  if(zone>=Z_SCH&&Math.hypot(me.x/T-16,(me.y/T-20.3)*1.2)<1.5)return{lab:['🚪','Keluar','Keluar dari '+ZN[zone].n],act:()=>leaveTo(exitOf(zone))};return null}
- /* ---------- papan kerja (lokasi pekerjaan) ---------- */
+  for(const g of GATES){if(zone!==g.z)continue;if(Math.hypot(me.x/T-g.x,(me.y/T-g.y)*1.15)<g.r)return{lab:g.lab,act:()=>g.run()}}
+  if(zone>=Z_SCH&&EXIT[zone]&&Math.hypot(me.x/T-16,(me.y/T-20.3)*1.2)<1.5)return{lab:['🚪','Keluar','Keluar dari '+ZN[zone].n],act:()=>leaveTo(EXIT[zone])};return null}
+ /* fasad gerbang di peta luar + penjaga */
+ function gateArt(zid,cx,kind){const d=ZD[zid],ob=d.build;
+  d.build=function(){ob.apply(this,arguments);
+   try{const X=this.bg.getContext('2d');X.save();X.scale(1.5,1.5);
+    const c=kind==='sch'?{wall:'#c9c2ae',w2:'#b6af9b',roof:'#c0503a',bw:'#f1e4c4',sign:'SD HARAPAN DESA',sbg:'#fff9e6',sc:'#7a2a1a',post:['#d8e2f0','#2a4a8a','SATPAM']}:kind==='mil'?{wall:'#8f8a6a',w2:'#7a7557',roof:'#4a5a30',bw:'#cfc9a0',sign:'MARKAS KORAMIL',sbg:'#f1edd2',sc:'#3a4a22',post:['#c8c8a8','#4a5a30','POS JAGA']}:{wall:'#b8bec8',w2:'#a4abb6',roof:'#2a4a8a',bw:'#e8ecf2',sign:'KANTOR POLISI',sbg:'#fff',sc:'#2a4a8a',post:['#dfe6f2','#2a4a8a','POS POLISI']};
+    bld(X,{x:cx-3,y:.9,w:6,h:3,wall:c.bw,roof:c.roof,roofH:.9,rows:1,cols:3,door:cx,doorW:.8,trim:'#fff'});
+    wall(X,cx-4,4,3,.55,c.wall,c.w2);wall(X,cx+1,4,3,.55,c.wall,c.w2);fr(X,cx-4,3.95,3,.07,'rgba(255,255,255,.4)');fr(X,cx+1,3.95,3,.07,'rgba(255,255,255,.4)');
+    fr(X,cx-1.25,3.3,.45,1.5,'#d8d2c0');fr(X,cx+.8,3.3,.45,1.5,'#d8d2c0');rr(X,cx-.9,3.5,1.8,.42,6,c.sbg,'rgba(0,0,0,.45)',2);txt(X,c.sign,cx,3.72,8,c.sc);
+    post(X,cx-6.4,3.9,1.9,1.3,c.post[0],c.post[1],c.post[2]);cctv(X,cx-1.8,4.95);cctv(X,cx+1.6,4.95);
+    if(kind!=='sch'){barrier(X,cx-.95,4.75,1.9);sandbags(X,cx+1.4,4.9,3)}
+    X.restore();
+    (this.R=this.R||[]).push([cx-4,4,cx-2,4],[cx+1,4,cx+3,4],[cx-3,1,cx+2,3],[cx-7,4,cx-5,4])
+   }catch(e){console.warn('[zones]',e)}};
+  const g1=kind==='sch'?['Pak Anton (Satpam)','#2a4a8a','#1a2a5a',['Selamat datang di SD Harapan Desa.','Tamu wajib lapor ke saya dulu.','Anak-anak jam masuk 07.00.']]:kind==='mil'?['Prada Rizal (Penjaga)','#4f5f33','#3a4a2a',['Berhenti! Area militer.','Dilarang memotret.','Laporkan keperluan Anda.']]:['Bripda Anwar (Penjaga)','#7a5a3a','#2a2018',['Selamat datang di Kantor Polisi.','Area ini diawasi CCTV.','Ada yang bisa dibantu?']];
+  d.NPC.push(NP('gx_'+kind+'1',g1[0],[cx-.55,4.5],.2,g1[1],g1[3],{hat:g1[2],hair:'#111'}),NP('gx_'+kind+'2',g1[0].replace(/Pak Anton|Prada Rizal|Bripda Anwar/,kind==='sch'?'Pak Rudi':kind==='mil'?'Prada Yusuf':'Bripda Ratna'),[cx+.65,4.5],.2,g1[1],g1[3],{hat:g1[2],hair:'#111'}))}
+ {const pend=[[1,19,'sch'],[2,8,'mil'],[3,19,'pol']],iv=setInterval(()=>{for(let i=pend.length-1;i>=0;i--){const a=pend[i];if(ZD[a[0]]){try{gateArt(a[0],a[1],a[2])}catch(e){console.warn('[zones]',e)}pend.splice(i,1)}}if(!pend.length)clearInterval(iv)},250)}
+ /* ---------- papan kerja (lokasi pekerjaan) tersebar di banyak peta ---------- */
  const BOARDS=[
-  {id:'petani',z:0,x:14.4,y:11.4,e:'🌾',n:'Petani Desa',label:'Kebun'},
-  {id:'nelayan',z:0,x:23.4,y:16.3,e:'🎣',n:'Nelayan Telaga',label:'Dermaga Danau'},
-  {id:'koki',z:0,x:19.6,y:4.2,e:'🍳',n:'Juru Masak Warung',label:'Warung Bu Tinah'},
-  {id:'pedagang',z:0,x:14.6,y:14.4,e:'🛒',n:'Pedagang Pasar',label:'Pasar'},
-  {id:'hansip',z:0,x:42.7,y:11.5,e:'🛡️',n:'Petugas Ronda Desa',label:'Pos Kamling Timur'},
-  {id:'serabutan',z:0,x:46.0,y:10.7,e:'🧰',n:'Pekerja Serabutan',label:'Lumbung Pak Haji'},
-  {id:'guru',z:Z_SCH,x:13.2,y:6.8,e:'👩‍🏫',n:'Guru Desa',label:'Ruang Guru, SD Harapan Desa'},
-  {id:'satpam',z:Z_SCH,x:13.0,y:18.5,e:'💂',n:'Satpam Sekolah',label:'Pos Satpam, SD Harapan Desa'},
-  {id:'polisi',z:Z_POL,x:13.2,y:6.8,e:'👮',n:'Polisi Desa',label:'SPKT, Kantor Polisi'},
-  {id:'prajurit',z:Z_MIL,x:13.2,y:6.8,e:'🪖',n:'Prajurit Koramil',label:'Markas Komando, Markas Koramil'}];
- let snapped=false;
- function snapAll(){if(snapped||zone!==0||!started)return;snapped=true;
-  BOARDS.filter(b=>b.z===0).forEach(b=>{let best=null;for(let r=0;r<=3&&!best;r+=.5)for(let a=0;a<12&&!best;a++){const x=b.x+Math.cos(a/12*6.283)*r,y=b.y+Math.sin(a/12*6.283)*r;if(!solid(x*T,y*T)&&!wet(x*T,y*T)&&!solid((x+.5)*T,y*T)&&!solid((x-.5)*T,y*T)&&!solid(x*T,(y+.5)*T))best=[x,y]}if(best){b.x=best[0];b.y=best[1]}})}
+  {id:'petani',z:1,x:7.6,y:11.6,e:'🌾',n:'Petani Desa',label:'Ladang Teh, Perkebunan',hint:'Perkebunan: jalan ke tepi timur peta Kebun'},
+  {id:'nelayan',z:3,x:14.6,y:17.4,e:'🎣',n:'Nelayan Telaga',label:'Dermaga, Pantai',hint:'Pantai: jalan ke tepi barat peta Kebun'},
+  {id:'koki',z:0,x:19.6,y:4.2,e:'🍳',n:'Juru Masak Warung',label:'Warung Bu Tinah, Kebun',hint:''},
+  {id:'pedagang',z:1,x:11.4,y:4.6,e:'🛒',n:'Pedagang Pasar',label:'Toko, Perkebunan',hint:'Perkebunan: jalan ke tepi timur peta Kebun'},
+  {id:'hansip',z:0,x:42.7,y:11.5,e:'🛡️',n:'Petugas Ronda Desa',label:'Pos Kamling Timur, Kebun',hint:''},
+  {id:'serabutan',z:3,x:9.8,y:5.0,e:'🧰',n:'Pekerja Serabutan',label:'Warung Pantai',hint:'Pantai: jalan ke tepi barat peta Kebun'},
+  {id:'guru',z:Z_SCH,x:13.2,y:6.8,e:'👩‍🏫',n:'Guru Desa',label:'Ruang Guru, SD Harapan Desa',hint:'Sekolah: gerbang di peta Perkebunan'},
+  {id:'satpam',z:Z_SCH,x:13.0,y:18.5,e:'💂',n:'Satpam Sekolah',label:'Pos Satpam, SD Harapan Desa',hint:'Sekolah: gerbang di peta Perkebunan'},
+  {id:'polisi',z:Z_POL,x:13.2,y:6.8,e:'👮',n:'Polisi Desa',label:'SPKT, Kantor Polisi',hint:'Kantor Polisi: gerbang di peta Pantai'},
+  {id:'prajurit',z:Z_MIL,x:13.2,y:6.8,e:'🪖',n:'Prajurit Koramil',label:'Markas Komando, Markas Koramil',hint:'Markas: gerbang di peta Gunung (lewat Perkebunan)'}];
+ const snapped={};
+ function snapAll(){if(snapped[zone]||!started)return;snapped[zone]=1;
+  BOARDS.filter(b=>b.z===zone).forEach(b=>{let best=null;for(let r=0;r<=3&&!best;r+=.5)for(let a=0;a<12&&!best;a++){const x=b.x+Math.cos(a/12*6.283)*r,y=b.y+Math.sin(a/12*6.283)*r;if(!solid(x*T,y*T)&&!wet(x*T,y*T)&&!solid((x+.5)*T,y*T)&&!solid((x-.5)*T,y*T)&&!solid(x*T,(y+.5)*T)&&!solid(x*T,(y-.5)*T))best=[x,y]}if(best){b.x=best[0];b.y=best[1]}})}
  const jobOf=()=>{const CA=window.__CAREER;return CA&&CA.state&&CA.state.job?CA.state.job.id:null};
  function boardAt(){if(!started||scene||trans||modal)return null;snapAll();
   for(const b of BOARDS){if(b.z!==zone)continue;if(Math.hypot(me.x/T-b.x,(me.y/T-b.y)*1.1)<1.5){const mine=jobOf()===b.id;return{lab:mine?['🎬','Mulai Shift: '+b.n,'Mulai shift kerja '+b.n]:['📋','Papan Kerja · '+b.n,'Lihat lowongan '+b.n],act:()=>{
@@ -12337,7 +12352,7 @@ try{
    if(window.__CAREER&&!jobOf()){say('📋 Lowongan: '+b.n+' (lokasi kerja: '+b.label+'). Lamar lewat ☰ Menu → 💼 Karier.');return}
    say('📋 Ini lokasi kerja '+b.n+'. Pekerjaanmu saat ini berbeda.')}}}}return null}
  const _near=near;near=function(){try{const g=gateAt()||boardAt();if(g)return g.lab}catch(e){}return _near.apply(this,arguments)};
- const _inter=inter;inter=function(){try{const g=gateAt()||boardAt();if(g){window.__zoneInterNext=()=>_inter.apply(this,arguments);window.__zoneOrigInter=window.__zoneInterNext;g.act();return}}catch(e){console.warn('[zones]',e)}return _inter.apply(this,arguments)};
+ const _inter=inter;inter=function(){try{const g=gateAt()||boardAt();if(g){g.act();return}}catch(e){console.warn('[zones]',e)}return _inter.apply(this,arguments)};
  /* ---------- gambar papan kerja per frame ---------- */
  const _env=window.__envDraw;
  window.__envDraw=function(E,time){try{_env&&_env.apply(this,arguments)}catch(e){}
@@ -12348,25 +12363,12 @@ try{
      g.textAlign='center';g.font='17px '+(typeof EMO!=='undefined'?EMO:'sans-serif');g.fillStyle='#fff';g.fillText(b.e,px,py-33);g.font='bold 8px sans-serif';g.fillStyle='#3a2412';g.fillText('KERJA',px,py-26);g.textAlign='left';
      if(mine===b.id){const bob=Math.sin(time/260)*4;g.fillStyle='#ffd24a';g.strokeStyle='#7a4a08';g.lineWidth=2;g.beginPath();g.moveTo(px,py-62+bob+10);g.lineTo(px-8,py-62+bob);g.lineTo(px+8,py-62+bob);g.closePath();g.fill();g.stroke()}
      g.restore()}})})}catch(e){}};
- /* ---------- fasad gerbang sekolah di peta utama ---------- */
- const SRp_=typeof SRp!=='undefined'?SRp:null;
- if(SRp_)SRp_.push([23.6,4.25,26.0,4.75],[28.0,4.25,30.4,4.75],[26.0,4.95,28.0,6.4],[22.5,4.35,23.9,5.5]);
- const _bb=buildBG;
- buildBG=function(){_bb.apply(this,arguments);try{facade()}catch(e){console.warn('[zones]',e)}};
- function facade(){const X=b;X.save();
-  bld(X,{x:24.1,y:4.9,w:5.8,h:1.6,wall:'#f1e4c4',roof:'#c0503a',roofH:.6,rows:1,cols:4,door:27,doorW:.7,trim:'#fff'});
-  wall(X,23.6,4.15,2.4,.6,'#c9c2ae','#b6af9b');wall(X,28,4.15,2.4,.6,'#c9c2ae','#b6af9b');
-  fr(X,23.6,4.1,2.4,.08,'rgba(255,255,255,.4)');fr(X,28,4.1,2.4,.08,'rgba(255,255,255,.4)');
-  fr(X,25.9,3.75,.42,1.35,'#d8d2c0');fr(X,27.7,3.75,.42,1.35,'#d8d2c0');fr(X,25.85,3.7,.52,.12,'#bdb6a2');fr(X,27.65,3.7,.52,.12,'#bdb6a2');
-  rr(X,25.95,3.95,2.1,.42,6,'#fff9e6','rgba(0,0,0,.45)',2);txt(X,'SD HARAPAN DESA',27,4.17,10,'#7a2a1a');
-  post(X,22.4,4.35,1.5,1.2,'#d8e2f0','#2a4a8a','SATPAM');
-  cctv(X,25.6,4.9);cctv(X,28.5,4.9);
-  X.restore()}
- window.__ZONES={where:jobId=>{const bd=BOARDS.find(x=>x.id===jobId);if(!bd)return{ok:true};if(jobId==='guru'&&((((S.d|0)-1)%7)+7)%7>=5)return{ok:false,holiday:true,txt:'Sekolah libur hari Sabtu dan Minggu. Shift Guru dibuka lagi hari Senin.',bd};
-   if(zone!==bd.z)return{ok:false,txt:'Pergi ke '+bd.label+(bd.z?' (masuk lewat gerbangnya, '+ZN[bd.z].n+')':'')+' dulu.',bd};
+ window.__ZONES={where:jobId=>{const bd=BOARDS.find(x=>x.id===jobId);if(!bd)return{ok:true};
+   if(jobId==='guru'&&((((S.d|0)-1)%7)+7)%7>=5)return{ok:false,holiday:true,txt:'Sekolah libur hari Sabtu dan Minggu. Shift Guru dibuka lagi hari Senin.',bd};
+   if(zone!==bd.z)return{ok:false,txt:'Pergi ke '+bd.label+' ('+bd.hint+') dulu.',bd};
    const dx=bd.x-me.x/T,dy=bd.y-me.y/T,d=Math.hypot(dx,dy);if(d<=2.4)return{ok:true,bd,d};
    const dir=(Math.abs(dx)>Math.abs(dy)?(dx>0?'timur':'barat'):(dy>0?'selatan':'utara'));return{ok:false,txt:'Datangi papan kerja di '+bd.label+' (±'+Math.round(d)+' petak ke '+dir+') lalu tekan tombol aksi.',bd,d}},
-  boards:BOARDS,enter,zones:{school:Z_SCH,mil:Z_MIL,pol:Z_POL}};
+  boards:BOARDS,enter,gates:GATES,zones:{school:Z_SCH,mil:Z_MIL,pol:Z_POL}};
 }catch(e){console.warn('[zones]',e)}
 })();
 </script>
@@ -12383,11 +12385,17 @@ try{
  /* hari di HUD */
  setInterval(()=>{try{const dt=document.getElementById('dt');if(!dt||!S)return;const wd=wdOf(S.d);const w=document.createTreeWalker(dt,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){if(/Hari \d+/.test(n.nodeValue)&&!/Hari \d+·/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/Hari (\d+)/,'Hari $1·'+DN[wd])}}catch(e){}},500);
+ /* penduduk bekerja di peta lain (Pantai, Perkebunan, Gunung): sebar rata */
+ const TR={sari:{z:3,edge:'L',h0:7.2,h1:15,x:15.5,y:8.2},dodi:{z:3,edge:'L',h0:7,h1:16,x:13.6,y:16.4},joko:{z:1,edge:'R',h0:7.8,h1:16,x:10.6,y:9.8},rina:{z:1,edge:'R',h0:8,h1:15,x:12.4,y:6.4},haji:{z:2,edge:'R',h0:9,h1:15,x:19,y:7.2}};
+ window.__TRIPS={};
+ for(const id in TR)window.__TRIPS[id]=Object.assign({on:()=>true},TR[id]);
+ {const pend=Object.keys(TR),iv2=setInterval(()=>{for(let i=pend.length-1;i>=0;i--){const id=pend[i],t=TR[id];if(!ZD[t.z])continue;const b=NPC.find(n=>n.id===id);if(b)ZD[t.z].NPC.push({id:id+'_t',k:'h',n:b.n,home:[t.x,t.y],r:1.8,col:b.col,hat:b.hat,fem:b.fem,hair:b.hair,L:b.L||['Halo!'],trip:id,tw:[t.h0+.4,t.h1-.4]});pend.splice(i,1)}if(!pend.length)clearInterval(iv2)},400)}
  /* murid & guru di zona sekolah mengikuti jadwal */
  try{const zs=ZD[SCHZ];zs.NPC.forEach(n=>{if(/^sd/.test(n.id))n.stu=1;if(['gr1','gr2','kan','cln'].includes(n.id))n.wk=1})}catch(e){}
  const _np=npcPos;
  npcPos=function(n,now){const p=_np.apply(this,arguments);
-  try{if(zone===SCHZ&&(n.stu||n.wk)){const wd=wdOf(S.d),h=hr();let vis=false;
+  try{if(n.trip){const h=hr();if(!(h>=n.tw[0]&&h<n.tw[1]))return{x:-9999,y:-9999,mv:false,f:'down',act:null,af:null,t:0,al:0}}
+   if(zone===SCHZ&&(n.stu||n.wk)){const wd=wdOf(S.d),h=hr();let vis=false;
    if(wd<5){vis=n.wk?(h>=6.4&&h<13):((h>=6.9&&h<7.5)||(h>=9.5&&h<10.2)||(h>=11.6&&h<12.1))}
    if(!vis)return{x:-9999,y:-9999,mv:false,f:'down',act:null,af:null,t:0,al:0}}}catch(e){}
   return p};
